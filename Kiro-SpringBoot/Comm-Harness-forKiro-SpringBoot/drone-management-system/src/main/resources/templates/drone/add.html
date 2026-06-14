@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+
+<head>
+    <title>添加无人机</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-plus"></i> 添加无人机</h3>
+        </div>
+        <div class="panel-body">
+            <form th:action="@{/add}" method="post" class="form-horizontal">
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">序列号：</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="droneSn" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">无人机名称：</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="droneName" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">类型：</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="droneType">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">制造商：</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="manufacturer">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">型号：</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="model">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">重量(kg)：</label>
+                    <div class="col-sm-10">
+                        <input type="number" step="0.01" class="form-control" name="weight">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">状态：</label>
+                    <div class="col-sm-10">
+                        <select class="form-control" name="status">
+                            <option value="1">正常</option>
+                            <option value="0">停用</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-offset-2 col-sm-10">
+                        <button type="submit" class="btn btn-primary">保存</button>
+                        <a th:href="@{/list}" class="btn btn-default">返回</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>>

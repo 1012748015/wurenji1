@@ -1,0 +1,56 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /drone
+
+spring:
+  application:
+    name: drone-management-system
+  
+  # Thymeleaf配置
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false
+  
+  # 数据源配置（默认使用SQLite）
+  datasource:
+    url: jdbc:sqlite:drone.db
+    driver-class-name: org.sqlite.JDBC
+    username: 
+    password: 
+    # 初始化SQL文件
+    initialization-mode: always
+    schema: classpath:schema.sql
+    data: classpath:data.sql
+
+  # MyBatis配置
+mybatis:
+  type-aliases-package: com.example.drone.entity
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+
+
+# 日志配置
+logging:
+  level:
+    com.example.drone: DEBUG
+    org.springframework.web: INFO
+    org.apache.shiro: INFO
+    org.mybatis: DEBUG
+  file:
+    name: logs/drone-app.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 自定义配置
+drone:
+  ai:
+    enabled: true
+    api-key: ${DRONE_AI_API_KEY:}
+    endpoint: https://api.openai.com/v1/completions

@@ -1,0 +1,41 @@
+2026-05-29 12:37:49 [main] INFO  c.e.drone.DroneManagementApplication - Starting DroneManagementApplication on LAPTOP-R3LQMGOI with PID 18396 (D:\虚拟c盘\Kiro-SpringBoot\Comm-Harness-forKiro-SpringBoot\drone-management-system\target\classes started by 18807 in D:\虚拟c盘\Kiro-SpringBoot)
+2026-05-29 12:37:49 [main] DEBUG c.e.drone.DroneManagementApplication - Running with Spring Boot v2.2.13.RELEASE, Spring v5.2.12.RELEASE
+2026-05-29 12:37:49 [main] INFO  c.e.drone.DroneManagementApplication - No active profile set, falling back to default profiles: default
+2026-05-29 12:37:49 [main] DEBUG o.m.s.b.a.MybatisAutoConfiguration - Searching for mappers annotated with @Mapper
+2026-05-29 12:37:49 [main] DEBUG o.m.s.b.a.MybatisAutoConfiguration - Using auto-configuration base package 'com.example.drone'
+2026-05-29 12:37:49 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Identified candidate component class: file [D:\虚拟c盘\Kiro-SpringBoot\Comm-Harness-forKiro-SpringBoot\drone-management-system\target\classes\com\example\drone\dao\DroneFlightRecordDao.class]
+2026-05-29 12:37:49 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Identified candidate component class: file [D:\虚拟c盘\Kiro-SpringBoot\Comm-Harness-forKiro-SpringBoot\drone-management-system\target\classes\com\example\drone\dao\DroneInfoDao.class]
+2026-05-29 12:37:49 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Creating MapperFactoryBean with name 'droneFlightRecordDao' and 'com.example.drone.dao.DroneFlightRecordDao' mapperInterface
+2026-05-29 12:37:49 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Enabling autowire by type for MapperFactoryBean with name 'droneFlightRecordDao'.
+2026-05-29 12:37:49 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Creating MapperFactoryBean with name 'droneInfoDao' and 'com.example.drone.dao.DroneInfoDao' mapperInterface
+2026-05-29 12:37:49 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Enabling autowire by type for MapperFactoryBean with name 'droneInfoDao'.
+2026-05-29 12:37:49 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-05-29 12:37:49 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-29 12:37:49 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.41]
+2026-05-29 12:37:49 [main] INFO  o.a.c.c.C.[.[localhost].[/drone] - Initializing Spring embedded WebApplicationContext
+2026-05-29 12:37:49 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 736 ms
+2026-05-29 12:37:50 [main] INFO  c.a.d.s.b.a.DruidDataSourceAutoConfigure - Init DruidDataSource
+2026-05-29 12:37:50 [main] ERROR c.alibaba.druid.pool.DruidDataSource - testWhileIdle is true, validationQuery not set
+2026-05-29 12:37:50 [main] INFO  c.alibaba.druid.pool.DruidDataSource - {dataSource-1} inited
+2026-05-29 12:37:50 [main] INFO  o.s.s.c.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'
+2026-05-29 12:37:50 [main] DEBUG o.m.s.b.a.MybatisAutoConfiguration - Not found configuration for registering mapper bean using @MapperScan, MapperFactoryBean and MapperScannerConfigurer.
+2026-05-29 12:37:50 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path '/drone'
+2026-05-29 12:37:50 [main] INFO  c.e.drone.DroneManagementApplication - Started DroneManagementApplication in 1.859 seconds (JVM running for 2.174)
+2026-05-29 12:38:11 [http-nio-8080-exec-3] INFO  o.a.c.c.C.[.[localhost].[/drone] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-29 12:38:11 [http-nio-8080-exec-3] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-29 12:38:11 [http-nio-8080-exec-3] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 6 ms
+2026-05-29 12:38:11 [http-nio-8080-exec-3] INFO  c.e.d.interceptor.LoggingInterceptor - 请求开始: GET /drone/ from 0:0:0:0:0:0:0:1 - User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0
+2026-05-29 12:38:11 [http-nio-8080-exec-3] INFO  c.e.d.interceptor.LoggingInterceptor - 请求参数: org.apache.catalina.util.ParameterMap@3ae9e03a
+2026-05-29 12:38:11 [http-nio-8080-exec-3] INFO  c.e.d.interceptor.LoggingInterceptor - 请求处理完成: GET /drone/ - 状态码: 200 - 执行时间: 17ms
+2026-05-29 12:38:11 [http-nio-8080-exec-3] INFO  c.e.d.interceptor.LoggingInterceptor - 请求完成: GET /drone/ - 总耗时: 17ms
+2026-05-29 12:38:11 [http-nio-8080-exec-2] INFO  c.e.d.interceptor.LoggingInterceptor - 请求开始: GET /drone/list from 0:0:0:0:0:0:0:1 - User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0
+2026-05-29 12:38:11 [http-nio-8080-exec-2] INFO  c.e.d.interceptor.LoggingInterceptor - 请求参数: org.apache.catalina.util.ParameterMap@3ae9e03a
+2026-05-29 12:38:12 [http-nio-8080-exec-2] INFO  c.e.d.interceptor.LoggingInterceptor - 请求处理完成: GET /drone/list - 状态码: 200 - 执行时间: 148ms
+2026-05-29 12:38:13 [http-nio-8080-exec-2] INFO  c.e.d.interceptor.LoggingInterceptor - 请求完成: GET /drone/list - 总耗时: 1345ms
+2026-05-29 12:38:15 [http-nio-8080-exec-3] INFO  c.e.d.interceptor.LoggingInterceptor - 请求开始: GET /drone/add from 0:0:0:0:0:0:0:1 - User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0
+2026-05-29 12:38:15 [http-nio-8080-exec-3] INFO  c.e.d.interceptor.LoggingInterceptor - 请求参数: org.apache.catalina.util.ParameterMap@64652101
+2026-05-29 12:38:15 [http-nio-8080-exec-3] INFO  c.e.d.interceptor.LoggingInterceptor - 请求处理完成: GET /drone/add - 状态码: 200 - 执行时间: 4ms
+2026-05-29 12:38:15 [http-nio-8080-exec-3] INFO  c.e.d.interceptor.LoggingInterceptor - 请求完成: GET /drone/add - 总耗时: 31ms
+2026-05-29 12:39:13 [SpringContextShutdownHook] INFO  o.s.s.c.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'
+2026-05-29 12:39:13 [SpringContextShutdownHook] INFO  c.alibaba.druid.pool.DruidDataSource - {dataSource-1} closing ...
+2026-05-29 12:39:13 [SpringContextShutdownHook] INFO  c.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.drone.dao.DroneInfoDao">
+
+    <resultMap id="DroneInfoResultMap" type="com.example.drone.entity.DroneInfo">
+        <id column="id" property="id"/>
+        <result column="drone_sn" property="droneSn"/>
+        <result column="drone_name" property="droneName"/>
+        <result column="drone_type" property="droneType"/>
+        <result column="manufacturer" property="manufacturer"/>
+        <result column="model" property="model"/>
+        <result column="weight" property="weight"/>
+        <result column="wingspan" property="wingspan"/>
+        <result column="max_speed" property="maxSpeed"/>
+        <result column="max_altitude" property="maxAltitude"/>
+        <result column="max_flight_time" property="maxFlightTime"/>
+        <result column="battery_capacity" property="batteryCapacity"/>
+        <result column="camera_resolution" property="cameraResolution"/>
+        <result column="gps_enabled" property="gpsEnabled"/>
+        <result column="autonomous_flight" property="autonomousFlight"/>
+        <result column="status" property="status"/>
+        <result column="purchase_date" property="purchaseDate"/>
+        <result column="last_maintenance_date" property="lastMaintenanceDate"/>
+        <result column="next_maintenance_date" property="nextMaintenanceDate"/>
+        <result column="ai_generated_properties" property="aiGeneratedProperties"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="create_by" property="createBy"/>
+        <result column="update_by" property="updateBy"/>
+    </resultMap>
+
+    <sql id="Columns">
+        id, drone_sn, drone_name, drone_type, manufacturer, model, weight, wingspan,
+        max_speed, max_altitude, max_flight_time, battery_capacity, camera_resolution,
+        gps_enabled, autonomous_flight, status, purchase_date, last_maintenance_date,
+        next_maintenance_date, ai_generated_properties, create_time, update_time,
+        create_by, update_by
+    </sql>
+
+    <insert id="insert" parameterType="com.example.drone.entity.DroneInfo"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO drone_info
+        (drone_sn, drone_name, drone_type, manufacturer, model, weight, wingspan,
+         max_speed, max_altitude, max_flight_time, battery_capacity, camera_resolution,
+         gps_enabled, autonomous_flight, status, purchase_date, last_maintenance_date,
+         next_maintenance_date, ai_generated_properties, create_by, update_by)
+        VALUES
+        (#{droneSn}, #{droneName}, #{droneType}, #{manufacturer}, #{model}, #{weight}, #{wingspan},
+         #{maxSpeed}, #{maxAltitude}, #{maxFlightTime}, #{batteryCapacity}, #{cameraResolution},
+         #{gpsEnabled}, #{autonomousFlight}, #{status}, #{purchaseDate}, #{lastMaintenanceDate},
+         #{nextMaintenanceDate}, #{aiGeneratedProperties}, #{createBy}, #{updateBy})
+    </insert>
+
+    <update id="update" parameterType="com.example.drone.entity.DroneInfo">
+        UPDATE drone_info
+        SET drone_sn = #{droneSn},
+            drone_name = #{droneName},
+            drone_type = #{droneType},
+            manufacturer = #{manufacturer},
+            model = #{model},
+            weight = #{weight},
+            wingspan = #{wingspan},
+            max_speed = #{maxSpeed},
+            max_altitude = #{maxAltitude},
+            max_flight_time = #{maxFlightTime},
+            battery_capacity = #{batteryCapacity},
+            camera_resolution = #{cameraResolution},
+            gps_enabled = #{gpsEnabled},
+            autonomous_flight = #{autonomousFlight},
+            status = #{status},
+            purchase_date = #{purchaseDate},
+            last_maintenance_date = #{lastMaintenanceDate},
+            next_maintenance_date = #{nextMaintenanceDate},
+            ai_generated_properties = #{aiGeneratedProperties},
+            update_by = #{updateBy},
+            update_time = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM drone_info WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="DroneInfoResultMap">
+        SELECT <include refid="Columns"/>
+        FROM drone_info
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByDroneSn" resultMap="DroneInfoResultMap">
+        SELECT <include refid="Columns"/>
+        FROM drone_info
+        WHERE drone_sn = #{droneSn}
+    </select>
+
+    <select id="selectAll" resultMap="DroneInfoResultMap">
+        SELECT <include refid="Columns"/>
+        FROM drone_info
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByCondition" resultMap="DroneInfoResultMap" parameterType="map">
+        SELECT <include refid="Columns"/>
+        FROM drone_info
+        <where>
+            <if test="droneName != null and droneName != ''">
+                AND drone_name LIKE '%' || #{droneName} || '%'
+            </if>
+            <if test="droneSn != null and droneSn != ''">
+                AND drone_sn LIKE '%' || #{droneSn} || '%'
+            </if>
+            <if test="manufacturer != null and manufacturer != ''">
+                AND manufacturer LIKE '%' || #{manufacturer} || '%'
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM drone_info
+    </select>
+
+    <select id="countByStatus" resultType="map">
+        SELECT status, COUNT(*) as count
+        FROM drone_info
+        GROUP BY status
+    </select>
+
+    <select id="checkDroneSnExists" resultType="int">
+        SELECT COUNT(*) FROM drone_info
+        WHERE drone_sn = #{droneSn}
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+
+</mapper>
